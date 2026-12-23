@@ -640,22 +640,25 @@ body {
 }
 
 @media (max-width: 575.98px) {
-    /* Mobile navbar: three clear areas (logo | menu | cart). */
+    /* Mobile navbar: three clear rows (logo / menu / cart). */
     .navbar {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.25rem;
-        align-items: center;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
     }
 
     .navbar-logo {
         width: 100%;
         max-width: none;
+        text-align: center;
     }
 
     .navbar-logo h3 {
-        font-size: 0.9rem;
-        letter-spacing: 1px;
+        font-size: 1.45rem;
+        letter-spacing: 2px;
         white-space: nowrap;
     }
 
@@ -666,30 +669,34 @@ body {
     }
 
     .navbar-menu .nav {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
         justify-items: center;
         align-items: center;
+        justify-content: center;
     }
 
     .navbar-menu .nav-link {
-        padding-left: 0.12rem;
-        padding-right: 0.12rem;
-        font-size: 0.66rem;
-        line-height: 1.1;
+        padding: 0.4rem 0.55rem;
+        font-size: 0.95rem;
+        line-height: 1.2;
+    }
+
+    .navbar-cart {
+        width: 100%;
+        text-align: center !important;
     }
 
     .navbar-cart .cart-link {
         display: inline-flex;
-        justify-content: flex-end;
-        padding-left: 0;
-        padding-right: 0;
-        font-size: 0.62rem;
+        justify-content: center;
+        padding: 0.4rem 0.75rem;
+        font-size: 1rem;
     }
 
     .navbar-cart .badge {
-        font-size: 0.65rem;
+        font-size: 0.75rem;
     }
 
     .advertisement-content p {
