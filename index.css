@@ -640,9 +640,17 @@ body {
 }
 
 @media (max-width: 575.98px) {
+    /* Mobile navbar: three clear areas (logo | menu | cart). */
+    .navbar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.25rem;
+        align-items: center;
+    }
+
     .navbar-logo {
-        flex: 0 0 auto;
-        max-width: 80px;
+        width: 100%;
+        max-width: none;
     }
 
     .navbar-logo h3 {
@@ -652,17 +660,29 @@ body {
     }
 
     .navbar-menu {
-        flex: 1 1 auto;
-        width: auto;
+        width: 100%;
+        flex: none;
+        min-width: 0;
+    }
+
+    .navbar-menu .nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.1rem;
+        justify-items: center;
+        align-items: center;
     }
 
     .navbar-menu .nav-link {
         padding-left: 0.12rem;
         padding-right: 0.12rem;
-        font-size: 0.6rem;
+        font-size: 0.66rem;
+        line-height: 1.1;
     }
 
     .navbar-cart .cart-link {
+        display: inline-flex;
+        justify-content: flex-end;
         padding-left: 0;
         padding-right: 0;
         font-size: 0.62rem;
