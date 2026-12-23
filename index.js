@@ -164,6 +164,7 @@ function renderCart() {
 
             <button type="button"
                     class="remove-item"
+                    aria-label="Xóa ${item.name} khỏi giỏ hàng"
                     data-action="remove"
                     data-index="${index}">
                 <i class="fa-solid fa-trash"></i>
