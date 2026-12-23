@@ -541,6 +541,7 @@ body {
 
     .navbar {
         padding: 14px 0;
+        flex-wrap: nowrap;
     }
 
     .navbar-logo,
@@ -550,12 +551,22 @@ body {
         flex: 0 0 auto;
     }
 
+    .navbar-menu {
+        min-width: 0;
+    }
+
+    .navbar-cart {
+        white-space: nowrap;
+    }
+
     .navbar-logo {
         flex: 1 1 auto;
     }
 
     .navbar-menu .nav {
         gap: 0.25rem;
+        flex-wrap: nowrap;
+        white-space: nowrap;
     }
 
     .navbar-menu .nav-link,
@@ -563,6 +574,12 @@ body {
         padding-left: 0.35rem;
         padding-right: 0.35rem;
         font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .navbar-cart .cart-link {
+        display: inline-flex;
+        align-items: center;
     }
 
     .navbar-logo h3,
@@ -623,12 +640,32 @@ body {
 }
 
 @media (max-width: 575.98px) {
+    .navbar-logo {
+        flex: 0 0 auto;
+        max-width: 80px;
+    }
+
+    .navbar-logo h3 {
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    .navbar-menu {
+        flex: 1 1 auto;
+        width: auto;
+    }
+
     .navbar-menu .nav-link {
-        font-size: 0.75rem;
+        padding-left: 0.12rem;
+        padding-right: 0.12rem;
+        font-size: 0.6rem;
     }
 
     .navbar-cart .cart-link {
-        font-size: 0.75rem;
+        padding-left: 0;
+        padding-right: 0;
+        font-size: 0.62rem;
     }
 
     .navbar-cart .badge {
