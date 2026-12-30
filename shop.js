@@ -72,7 +72,7 @@ function productCard(product) {
     return `
         <div class="col-6 col-md-6 col-xl-4">
             <article class="product-card" data-product-id="${product.id}" tabindex="0" role="link" aria-label="Xem chi tiết ${product.name}">
-                <span class="discount-badge">-${product.discount}%</span>
+                ${product.discount > 0 ? `<span class="discount-badge">-${product.discount}%</span>` : ""}
                 <img src="${product.image}" class="img-fluid" alt="${product.name}" loading="lazy">
                 <div class="product-info">
                     <span class="product-category">${categoryLabel}</span>
@@ -281,6 +281,7 @@ checkoutForm.addEventListener("submit", event => {
     }
 
     const order = {
+        orderCode: `ORD-${Date.now()}`,
         customer: {
             name: document.getElementById("customer-name").value,
             phone: document.getElementById("customer-phone").value,

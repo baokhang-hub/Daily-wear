@@ -75,6 +75,7 @@ detailCheckoutForm.addEventListener("submit", event => {
         return;
     }
     const order = {
+        orderCode: `ORD-${Date.now()}`,
         customer: {
             name: document.getElementById("customer-name").value,
             phone: document.getElementById("customer-phone").value,

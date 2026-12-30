@@ -155,9 +155,18 @@ const products = [
 
 // Product overrides are saved by the frontend Admin page until a backend is added.
 try {
+    const savedNewProducts = JSON.parse(localStorage.getItem("dailywear_new_products") || "[]");
+    if (Array.isArray(savedNewProducts)) products.push(...savedNewProducts);
+    const deletedProductIds = JSON.parse(localStorage.getItem("dailywear_deleted_products") || "[]");
+    if (Array.isArray(deletedProductIds) && deletedProductIds.length) {
+        for (let index = products.length - 1; index >= 0; index--) {
+            if (deletedProductIds.includes(products[index].id)) products.splice(index, 1);
+        }
+    }
     const savedOverrides = JSON.parse(localStorage.getItem("dailywear_product_overrides") || "{}");
     products.forEach(product => {
         if (savedOverrides[product.id]) Object.assign(product, savedOverrides[product.id]);
+        product.code = product.code || `DW-${String(product.id).padStart(3, "0")}`;
     });
 } catch {
     // Keep the default product data when saved Admin data is unavailable.

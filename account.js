@@ -121,6 +121,7 @@ function renderAccountArea() {
         <div class="account-menu" id="account-menu" hidden>
             <strong class="account-menu-name"></strong>
             <button type="button" data-account-action="orders"><i class="fa-solid fa-box"></i> Đơn hàng</button>
+            ${currentUser.role === "admin" ? `<button type="button" data-account-action="admin"><i class="fa-solid fa-gauge-high"></i> Quay lại trang Admin</button>` : ""}
             <button type="button" data-account-action="logout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>
         </div>
     `;
@@ -137,6 +138,8 @@ function renderAccountArea() {
         const action = actionButton.dataset.accountAction;
         menu.hidden = true;
         if (action === "logout") logout();
+        else if (action === "admin") window.location.href = "admin.html";
+        else if (action === "orders") window.location.href = "orders.html";
         else showAccountPanel(action);
     });
 }
@@ -148,8 +151,20 @@ function showAccountPanel(type) {
 
     if (type === "orders") {
         const orders = readStorage(`${ORDERS_KEY}_${currentUser.id}`, []);
+        let ordersChanged = false;
+        orders.forEach((order, index) => {
+            if (!order.orderCode) {
+                order.orderCode = `ORD-${currentUser.id}-${index + 1}`;
+                ordersChanged = true;
+            }
+            if (!order.status) {
+                order.status = "pending";
+                ordersChanged = true;
+            }
+        });
+        if (ordersChanged) writeStorage(`${ORDERS_KEY}_${currentUser.id}`, orders);
         body.innerHTML = orders.length
-            ? orders.map(order => `<div class="account-list-item"><strong>Đơn hàng ngày ${new Date(order.createdAt).toLocaleDateString("vi-VN")}</strong><span>${formatAccountPrice(order.total)} · ${order.products.length} sản phẩm</span></div>`).join("")
+            ? orders.map((order, index) => `<a class="account-list-item account-order-link" href="order-detail.html?index=${index}"><strong>${order.orderCode || `ORD-${index + 1}`} · ${new Date(order.createdAt).toLocaleDateString("vi-VN")}</strong><span>${formatOrderStatus(order.status)} · ${formatAccountPrice(order.total)} · ${order.products.length} sản phẩm</span><small>Xem chi tiết đơn hàng <i class="fa-solid fa-arrow-right"></i></small></a>`).join("")
             : `<div class="account-empty"><i class="fa-solid fa-box-open"></i><p>Bạn chưa có đơn hàng nào.</p></div>`;
     } else {
         const favorites = getFavorites().map(id => products.find(product => product.id === id)).filter(Boolean);
@@ -159,6 +174,19 @@ function showAccountPanel(type) {
     }
 
     bootstrap.Modal.getOrCreateInstance(document.getElementById("accountPanelModal")).show();
+}
+
+function formatOrderStatus(status) {
+    return { pending: "Chờ xác nhận", confirmed: "Đã xác nhận", shipping: "Đang giao", delivered: "Đã giao", completed: "Đã hoàn thành", received: "Đã nhận hàng", cancelled: "Đã hủy" }[status] || "Chờ xác nhận";
+}
+
+function updateOrderStatus(index, status) {
+    const key = `${ORDERS_KEY}_${currentUser.id}`;
+    const orders = readStorage(key, []);
+    if (!orders[index]) return;
+    orders[index].status = status;
+    writeStorage(key, orders);
+    showAccountPanel("orders");
 }
 
 function formatAccountPrice(price) {
@@ -223,7 +251,7 @@ function updateFavoriteButtons() {
 function saveCurrentOrder(order) {
     if (!currentUser) return;
     const orders = readStorage(`${ORDERS_KEY}_${currentUser.id}`, []);
-    orders.unshift({ ...order, createdAt: new Date().toISOString() });
+    orders.unshift({ ...order, orderCode: order.orderCode || `ORD-${Date.now()}`, status: "pending", createdAt: new Date().toISOString(), userId: currentUser.id });
     writeStorage(`${ORDERS_KEY}_${currentUser.id}`, orders);
 }
 
@@ -299,6 +327,12 @@ document.addEventListener("click", event => {
     if (!event.target.closest(".account-area")) {
         document.querySelectorAll(".account-menu").forEach(menu => { menu.hidden = true; });
     }
+});
+
+document.addEventListener("click", event => {
+    const receivedButton = event.target.closest(".account-received-button");
+    if (!receivedButton || !currentUser) return;
+    updateOrderStatus(Number(receivedButton.dataset.orderIndex), "received");
 });
 
 window.saveCurrentOrder = saveCurrentOrder;

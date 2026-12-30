@@ -60,12 +60,12 @@ function renderProduct() {
     }
 
     const config = productConfig(product);
-    const originalPrice = Math.round(product.price / (1 - product.discount / 100));
+    const originalPrice = product.discount > 0 ? Math.round(product.price / (1 - product.discount / 100)) : product.price;
     detailRoot.innerHTML = `
         <div class="detail-breadcrumb"><a href="shop.html">Shop</a><span>/</span><span>${product.name}</span></div>
         <section class="detail-hero">
             <div class="detail-gallery">
-                <span class="discount-badge">-${product.discount}%</span>
+                ${product.discount > 0 ? `<span class="discount-badge">-${product.discount}%</span>` : ""}
                 <img src="${config.images[0]}" alt="${product.name}" class="detail-image" id="detail-main-image">
                 <button type="button" class="gallery-control gallery-prev" aria-label="Ảnh trước">‹</button>
                 <button type="button" class="gallery-control gallery-next" aria-label="Ảnh tiếp theo">›</button>
@@ -75,7 +75,7 @@ function renderProduct() {
                 <span class="product-category">${categoryName(product.category)}</span>
                 <h1>${product.name}</h1>
                 <div class="detail-rating"><span class="stars">★★★★★</span><span>4.8 · 6 đánh giá</span></div>
-                <div class="detail-price"><strong>${detailPrice(product.price)}</strong><del>${detailPrice(originalPrice)}</del></div>
+                <div class="detail-price"><strong>${detailPrice(product.price)}</strong>${product.discount > 0 ? `<del>${detailPrice(originalPrice)}</del>` : ""}</div>
                 <p class="detail-intro">Thiết kế dễ mặc, phù hợp cho phong cách hằng ngày và nhiều dịp khác nhau.</p>
                 <div class="variant-group"><strong>Màu sắc</strong><div class="color-options">${config.colors.map((color, index) => `<button type="button" class="color-option ${index === 0 ? "active" : ""}" data-color-name="${color.name}" style="--swatch-color: ${color.value}" aria-label="Màu ${color.name}" title="${color.name}"></button>`).join("")}</div><span class="selected-color">${config.colors[0].name}</span></div>
                 <div class="variant-group"><strong>Kích thước</strong><div class="size-options">${config.sizes.map((size, index) => `<button type="button" class="size-option ${index === 0 ? "active" : ""}" data-size="${size}">${size}</button>`).join("")}</div></div>

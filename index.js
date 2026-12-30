@@ -57,6 +57,31 @@ function saveSharedCart() {
 // 5. THÊM SẢN PHẨM
 // ===============================
 
+function syncFeaturedProducts() {
+    document.querySelectorAll("#products .product-card").forEach(card => {
+        const button = card.querySelector(".add-to-cart");
+        const product = products.find(item => item.id === Number(button?.dataset.productId));
+        if (!product) return;
+        card.querySelector("h5").textContent = product.name;
+        card.querySelector("p").textContent = formatPrice(product.price);
+        const image = card.querySelector("img");
+        image.src = product.image;
+        image.alt = product.name;
+        const badge = card.querySelector(".discount-badge");
+        if (product.discount > 0) {
+            if (badge) {
+                badge.textContent = `-${product.discount}%`;
+            } else {
+                card.insertAdjacentHTML("afterbegin", `<span class="discount-badge">-${product.discount}%</span>`);
+            }
+        } else if (badge) {
+            badge.remove();
+        }
+    });
+}
+
+syncFeaturedProducts();
+
 document.querySelectorAll(".add-to-cart").forEach(button => {
 
     button.addEventListener("click", () => {
@@ -279,6 +304,7 @@ checkoutForm.addEventListener("submit", event => {
     }, 0);
 
     const order = {
+        orderCode: `ORD-${Date.now()}`,
         customer,
         products: cart,
         total: orderTotal

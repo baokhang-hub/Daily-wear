@@ -1,0 +1,45 @@
+.orders-page { width: min(1120px, calc(100% - 2rem)); margin: 2rem auto 5rem; }
+.orders-page-heading { margin-bottom: 1.5rem; }
+.orders-page-heading h1 { margin: .25rem 0; font-family: "Bodoni Moda", serif; font-size: clamp(2.2rem, 5vw, 4rem); color: #38291d; }
+.orders-page-heading p { margin: 0; color: #806b57; }
+.orders-panel { padding: 1.2rem; border-radius: 14px; background: #f5f0e8; box-shadow: 0 12px 30px rgba(56, 41, 29, .08); }
+.orders-tabs { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1px solid #d8c8b5; scrollbar-width: thin; }
+.orders-tabs button { flex: 0 0 auto; border: 0; border-bottom: 2px solid transparent; padding: .8rem .9rem; background: transparent; color: #594838; white-space: nowrap; }
+.orders-tabs button:hover, .orders-tabs button.active { border-bottom-color: #38291d; color: #38291d; font-weight: 700; }
+.orders-search { display: flex; align-items: center; gap: .65rem; margin: 1rem 0; padding: .75rem 1rem; border: 1px solid #ded3c7; border-radius: 8px; background: #fffdf9; color: #806b57; }
+.orders-search input { width: 100%; border: 0; outline: 0; background: transparent; color: #38291d; }
+.orders-card { margin-bottom: 1rem; border: 1px solid #eee4d8; border-radius: 10px; background: #fffdf9; overflow: hidden; }
+.orders-card:last-child { margin-bottom: 0; }
+.orders-card-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border-bottom: 1px solid #eee4d8; }
+.orders-card-code { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; color: #38291d; }
+.orders-card-date { color: #806b57; font-size: .85rem; }
+.orders-card-status { color: #27734a; font-weight: 700; }
+.orders-card-status.status-pending { color: #8a6417; }
+.orders-card-status.status-confirmed { color: #315b9c; }
+.orders-card-status.status-shipping { color: #62469a; }
+.orders-card-status.status-cancelled { color: #a74343; }
+.orders-card-products { max-height: 430px; overflow-y: auto; padding: 0 1rem; }
+.orders-product { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: .85rem; padding: .8rem 0; border-bottom: 1px solid #eee4d8; }
+.orders-product:last-child { border-bottom: 0; }
+.orders-product img { width: 72px; height: 82px; border-radius: 8px; object-fit: cover; background: #eee5da; }
+.orders-product-name { color: #38291d; }
+.orders-product-meta { display: block; margin-top: .25rem; color: #806b57; font-size: .88rem; }
+.orders-product-price { color: #38291d; font-weight: 700; white-space: nowrap; }
+.orders-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem; border-top: 1px solid #eee4d8; }
+.orders-card-total { color: #806b57; }
+.orders-card-total strong { margin-left: .4rem; color: #38291d; font-size: 1.15rem; }
+.orders-empty { padding: 3.5rem 1rem; text-align: center; color: #806b57; }
+.orders-empty i { display: block; margin-bottom: .8rem; font-size: 2rem; }
+
+@media (max-width: 760px) {
+    .orders-page { width: min(100% - 1rem, 560px); margin-top: 1rem; }
+    .orders-panel { padding: .75rem; }
+    .orders-card-header, .orders-card-footer { align-items: flex-start; flex-direction: column; }
+    .orders-card-status { align-self: flex-start; }
+}
+
+@media (max-width: 480px) {
+    .orders-product { grid-template-columns: 58px minmax(0, 1fr); }
+    .orders-product img { width: 58px; height: 68px; }
+    .orders-product-price { grid-column: 2; }
+}

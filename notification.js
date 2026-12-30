@@ -4,8 +4,10 @@ window.showNotification = function showNotification(message) {
 
     toastElement.querySelector(".toast-body").textContent = message;
     const progress = toastElement.querySelector(".toast-progress");
-    progress.classList.remove("progress-running");
-    void progress.offsetWidth;
-    progress.classList.add("progress-running");
+    if (progress) {
+        progress.classList.remove("progress-running");
+        void progress.offsetWidth;
+        progress.classList.add("progress-running");
+    }
     bootstrap.Toast.getOrCreateInstance(toastElement, { delay: 3000 }).show();
 };

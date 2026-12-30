@@ -1,0 +1,50 @@
+.order-detail-page { width: min(1120px, calc(100% - 2rem)); margin: 2rem auto 5rem; }
+.order-back-link { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.2rem; color: #493727; text-decoration: none; }
+.order-back-link:hover { text-decoration: underline; }
+.order-detail-card { padding: clamp(1rem, 3vw, 2rem); border-radius: 16px; background: #fffdf9; box-shadow: 0 12px 32px rgba(56, 41, 29, .1); }
+.order-detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1.2rem; border-bottom: 1px solid #e8dccb; }
+.order-detail-top h1 { margin: 0 0 .35rem; font-family: "Bodoni Moda", serif; font-size: clamp(1.7rem, 4vw, 2.7rem); color: #38291d; }
+.order-detail-meta { margin: 0; color: #806b57; }
+.order-current-status { padding: .45rem .8rem; border-radius: 999px; background: #dcf5e5; color: #27734a; font-weight: 700; white-space: nowrap; }
+.order-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: 2rem 0; }
+.order-progress-step { position: relative; display: grid; justify-items: center; gap: .5rem; color: #a39484; text-align: center; font-size: .86rem; }
+.order-progress-step::before { content: ""; position: absolute; top: 1rem; left: calc(-50% - .25rem); width: calc(100% + .5rem); height: 2px; background: #e2d7ca; z-index: 0; }
+.order-progress-step:first-child::before { display: none; }
+.order-progress-step i, .order-progress-step span { position: relative; z-index: 1; }
+.order-progress-step i { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #e8dfd5; color: #806b57; font-style: normal; }
+.order-progress-step.done, .order-progress-step.current { color: #38291d; font-weight: 700; }
+.order-progress-step.done i, .order-progress-step.current i { background: #38291d; color: #fffdf9; }
+.order-progress-step.done::before, .order-progress-step.current::before { background: #38291d; }
+.order-cancelled { margin: 1.5rem 0; padding: .85rem 1rem; border-radius: 8px; background: #ffe1e1; color: #a74343; font-weight: 600; }
+.order-detail-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr); gap: 1.5rem; }
+.order-detail-section { padding: 1.2rem; border: 1px solid #eee4d8; border-radius: 12px; }
+.order-detail-section h2 { margin: 0 0 1rem; font-size: 1.15rem; color: #38291d; }
+.order-products-scroll { max-height: 520px; overflow-y: auto; padding-right: .4rem; }
+.order-product-item { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: .8rem; padding: .7rem 0; border-bottom: 1px solid #eee4d8; }
+.order-product-item:first-child { padding-top: 0; }
+.order-product-item img { width: 72px; height: 82px; border-radius: 8px; object-fit: cover; background: #eee5da; }
+.order-product-item strong, .order-product-item small { display: block; }
+.order-product-item small { margin-top: .25rem; color: #806b57; }
+.order-total { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e8dccb; font-size: 1.15rem; }
+.order-customer-info { display: grid; gap: .8rem; color: #594838; }
+.order-customer-info span { display: grid; gap: .2rem; }
+.order-customer-info b { font-size: .82rem; color: #806b57; }
+.order-received-button { margin-top: 1.2rem; width: 100%; }
+.order-empty { padding: 3rem 1rem; text-align: center; color: #806b57; }
+
+@media (max-width: 760px) {
+    .order-detail-page { width: min(100% - 1rem, 560px); margin-top: 1rem; }
+    .order-detail-top { flex-direction: column; }
+    .order-progress { gap: .25rem; }
+    .order-progress-step { font-size: .72rem; }
+    .order-detail-grid { grid-template-columns: 1fr; }
+    .order-products-scroll { max-height: 470px; }
+}
+
+@media (max-width: 480px) {
+    .order-detail-card { padding: 1rem .75rem; }
+    .order-progress-step span { max-width: 68px; }
+    .order-product-item { grid-template-columns: 58px minmax(0, 1fr); }
+    .order-product-item img { width: 58px; height: 68px; }
+    .order-product-item > strong { grid-column: 2; }
+}

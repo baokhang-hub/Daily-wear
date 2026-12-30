@@ -1243,6 +1243,22 @@ body {
     font-size: 0.9rem;
 }
 
+.account-order-link {
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.account-order-link:hover {
+    background: #f3eadf;
+    color: #38291D;
+    transform: translateX(2px);
+}
+
+.account-order-link small {
+    color: #806B57;
+    font-size: .78rem;
+}
+
 .account-empty {
     padding: 2rem 1rem;
     color: #8B7965;

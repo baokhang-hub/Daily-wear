@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Bodoni+Moda:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="orders.css">
+    <title>Đơn hàng của bạn - Daily Wear</title>
+</head>
+
+<body>
+    <div class="container" id="home">
+        <nav class="navbar row align-items-center">
+            <div class="navbar-logo col-2"><h3><strong>DAILY WEAR</strong></h3></div>
+            <div class="navbar-menu col-8"><ul class="nav justify-content-center"><li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li><li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li><li class="nav-item"><a href="index.html#about" class="nav-link">About</a></li><li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li></ul></div>
+            <div class="navbar-cart col-2 text-end"><a href="index.html#cartModal" class="cart-link"><i class="fa-solid fa-cart-shopping cart"></i> Giỏ hàng <span id="cart-count" class="badge bg-dark">0</span></a><div class="account-area" id="account-area"></div></div>
+        </nav>
+    </div>
+
+    <main class="orders-page">
+        <div class="orders-page-heading">
+            <div><span class="banner-label">YOUR ORDERS</span><h1>Đơn hàng của bạn</h1><p>Theo dõi trạng thái và xem lại các sản phẩm bạn đã đặt.</p></div>
+        </div>
+        <section class="orders-panel">
+            <div class="orders-tabs" id="orders-tabs" role="tablist" aria-label="Lọc đơn hàng">
+                <button type="button" class="active" data-status="all">Tất cả</button>
+                <button type="button" data-status="pending">Chờ xác nhận</button>
+                <button type="button" data-status="confirmed">Đã xác nhận</button>
+                <button type="button" data-status="shipping">Đang giao</button>
+                <button type="button" data-status="completed">Đã hoàn thành</button>
+                <button type="button" data-status="cancelled">Đã hủy</button>
+            </div>
+            <div class="orders-search"><i class="fa-solid fa-magnifying-glass"></i><input id="orders-search-input" type="search" placeholder="Tìm mã đơn hàng hoặc tên sản phẩm..." aria-label="Tìm đơn hàng"></div>
+            <div id="orders-list"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="products.js"></script>
+    <script src="account.js"></script>
+    <script src="orders.js"></script>
+</body>
+
+</html>
