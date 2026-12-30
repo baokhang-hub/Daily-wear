@@ -2,6 +2,9 @@ const detailRoot = document.getElementById("product-detail");
 const productId = Number(new URLSearchParams(window.location.search).get("id"));
 const product = products.find(item => item.id === productId);
 const CART_KEY = "dailywear_cart";
+window.addEventListener("storage", event => {
+    if (["dailywear_products", "dailywear_deleted_products", "dailywear_product_overrides"].includes(event.key)) window.location.href = "shop.html";
+});
 const defaultColors = [
     { name: "Đen", value: "#171717" },
     { name: "Trắng", value: "#f7f5f0" },

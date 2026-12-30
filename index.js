@@ -4,6 +4,9 @@
 // ===============================
 
 const CART_KEY = "dailywear_cart";
+window.addEventListener("storage", event => {
+    if (["dailywear_products", "dailywear_deleted_products", "dailywear_new_products", "dailywear_product_overrides"].includes(event.key)) window.location.reload();
+});
 let cart = (() => {
     try {
         const savedCart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
@@ -58,26 +61,10 @@ function saveSharedCart() {
 // ===============================
 
 function syncFeaturedProducts() {
-    document.querySelectorAll("#products .product-card").forEach(card => {
-        const button = card.querySelector(".add-to-cart");
-        const product = products.find(item => item.id === Number(button?.dataset.productId));
-        if (!product) return;
-        card.querySelector("h5").textContent = product.name;
-        card.querySelector("p").textContent = formatPrice(product.price);
-        const image = card.querySelector("img");
-        image.src = product.image;
-        image.alt = product.name;
-        const badge = card.querySelector(".discount-badge");
-        if (product.discount > 0) {
-            if (badge) {
-                badge.textContent = `-${product.discount}%`;
-            } else {
-                card.insertAdjacentHTML("afterbegin", `<span class="discount-badge">-${product.discount}%</span>`);
-            }
-        } else if (badge) {
-            badge.remove();
-        }
-    });
+    const productList = document.getElementById("home-product-list");
+    if (!productList) return;
+    const newProducts = products.filter(product => product.isNew).sort((first, second) => Number(second.createdAt || 0) - Number(first.createdAt || 0)).slice(0, 8);
+    productList.innerHTML = newProducts.map(product => `<div class="col-6 col-lg-3"><div class="product-card" data-product-id="${product.id}">${product.discount > 0 ? `<span class="discount-badge">-${product.discount}%</span>` : ""}<img src="${product.image}" class="img-fluid" alt="${product.name}"><div class="product-info"><h5>${product.name}</h5><p>${formatPrice(product.price)}</p><button class="btn btn-dark w-100 add-to-cart" data-product-id="${product.id}"><i class="fa-solid fa-cart-shopping"></i> Thêm vào giỏ</button></div></div></div>`).join("");
 }
 
 syncFeaturedProducts();

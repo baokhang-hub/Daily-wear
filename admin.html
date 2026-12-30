@@ -59,6 +59,7 @@
                     <div class="col-md-4"><label for="edit-category">Loại</label><select id="edit-category" class="form-select"><option value="áo">Áo</option><option value="quần">Quần</option><option value="set">Set</option></select></div>
                     <div class="col-md-6"><label for="edit-price">Giá bán</label><input id="edit-price" class="form-control" type="text" inputmode="numeric" placeholder="Ví dụ: 100.000" required><small class="admin-help">Nhập số tiền, hệ thống sẽ tự thêm dấu chấm.</small></div>
                     <div class="col-md-6"><label>Khuyến mãi</label><label class="admin-switch"><input id="edit-has-discount" type="checkbox"><span>Có giảm giá</span></label><input id="edit-discount" class="form-control" type="number" min="0" max="90" placeholder="Phần trăm giảm" required></div>
+                    <div class="col-12"><label>Trạng thái hiển thị</label><div class="admin-product-status-fields"><label class="admin-check-label"><input id="edit-is-new" type="checkbox"><span>Sản phẩm mới</span></label><label class="admin-check-label"><input id="edit-featured" type="checkbox"><span>Sản phẩm nổi bật</span></label></div></div>
                     <div class="col-12"><label for="edit-image-file">Ảnh chính</label><input id="edit-image-file" class="form-control" type="file" accept="image/*"><div id="edit-main-preview" class="admin-main-preview"></div><small class="admin-help">Chọn ảnh mới nếu muốn thay ảnh hiện tại.</small></div>
                     <div class="col-12"><label for="edit-gallery-files">Gallery ảnh</label><input id="edit-gallery-files" class="form-control" type="file" accept="image/*" multiple><div id="edit-gallery-preview" class="admin-gallery-preview"></div><small class="admin-help">Bạn có thể chọn nhiều ảnh. Mỗi ảnh sẽ hiện thành một ô riêng.</small></div>
                     <div class="col-12"><div class="admin-field-heading"><label>Màu sắc</label><button type="button" id="add-color-option" class="btn btn-sm btn-outline-dark"><i class="fa-solid fa-plus"></i> Thêm màu</button></div><div id="edit-color-list" class="admin-color-list"></div></div>
@@ -76,6 +77,7 @@
     </div>
 
     <div class="toast-container position-fixed top-0 end-0 p-3"><div id="cart-toast" class="toast" role="alert"><div class="toast-header"><strong class="me-auto">DailyWear Admin</strong><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Đóng"></button></div><div class="toast-body"></div></div></div>
+    <script src="products-seed.js"></script>
     <script src="products.js"></script>
     <script src="notification.js"></script>
     <script src="admin.js"></script>

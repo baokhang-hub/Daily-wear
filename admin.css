@@ -63,6 +63,9 @@
 .admin-color-row { display: grid; grid-template-columns: minmax(120px, 1fr) 54px 32px 36px; gap: .5rem; align-items: center; }
 .admin-color-value { width: 54px; height: 38px; padding: 3px; border: 1px solid #d8c8b5; border-radius: 6px; background: #fff; }
 .admin-color-preview { width: 28px; height: 28px; border: 1px solid #cfc5ba; border-radius: 50%; }
+.admin-product-status-fields { display: flex; flex-wrap: wrap; gap: 1rem; }
+.admin-check-label { display: inline-flex !important; align-items: center; gap: .45rem; margin: 0 !important; font-weight: 500 !important; }
+.admin-check-label input { width: 1rem; height: 1rem; accent-color: #38291d; }
 .admin-remove-color { width: 34px; height: 34px; border: 0; border-radius: 6px; background: #f8e6e3; color: #b84a4a; }
 .admin-empty { padding: 2rem; color: #776657; text-align: center; }
 .admin-overview-card { padding: 1.4rem; border-radius: 14px; background: #fffdf9; box-shadow: 0 10px 28px rgba(56,41,29,.08); }

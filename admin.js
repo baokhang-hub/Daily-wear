@@ -154,6 +154,7 @@ function categoryLabel(category) {
 
 function saveOverrides(overrides) {
     localStorage.setItem(PRODUCT_OVERRIDES_KEY, JSON.stringify(overrides));
+    saveProducts();
 }
 
 function getOverrides() {
@@ -192,7 +193,7 @@ function renderAdminProducts() {
     productList.innerHTML = visibleProducts.map(product => `
         <article class="admin-product-row">
             <img src="${product.image}" alt="${product.name}">
-            <div class="admin-product-row-info"><strong>${product.name}</strong><span>${product.code} · ${categoryLabel(product.category)} · ${formatAdminPrice(product.price)} · ${product.discount > 0 ? `-${product.discount}%` : "Không giảm giá"}</span></div>
+            <div class="admin-product-row-info"><strong>${product.name}</strong><span>${product.code} · ${categoryLabel(product.category)} · ${formatAdminPrice(product.price)} · ${product.discount > 0 ? `-${product.discount}%` : "Không giảm giá"} · ${product.isNew ? "Sản phẩm mới" : "Không phải sản phẩm mới"} · ${product.featured ? "Nổi bật" : "Không nổi bật"}</span></div>
             <div class="admin-product-actions"><button type="button" class="btn btn-outline-dark admin-edit-button" data-product-id="${product.id}"><i class="fa-solid fa-pen"></i> Sửa</button><button type="button" class="btn btn-outline-danger admin-delete-button" data-product-id="${product.id}"><i class="fa-solid fa-trash"></i> Xóa</button></div>
         </article>
     `).join("") || `<div class="admin-empty">Không tìm thấy sản phẩm.</div>`;
@@ -251,6 +252,8 @@ function openEditProduct(productId) {
     document.getElementById("edit-discount").value = product.discount || 0;
     document.getElementById("edit-has-discount").checked = product.discount > 0;
     document.getElementById("edit-discount").disabled = product.discount <= 0;
+    document.getElementById("edit-is-new").checked = Boolean(product.isNew);
+    document.getElementById("edit-featured").checked = Boolean(product.featured);
     selectedMainImage = product.image;
     selectedGalleryImages = product.images || [product.image, product.image, product.image];
     renderImagePreviews();
@@ -269,6 +272,8 @@ function openNewProduct() {
     document.getElementById("edit-has-discount").checked = false;
     document.getElementById("edit-discount").value = 0;
     document.getElementById("edit-discount").disabled = true;
+    document.getElementById("edit-is-new").checked = true;
+    document.getElementById("edit-featured").checked = false;
     selectedMainImage = "./logo/logo4.webp";
     selectedGalleryImages = [selectedMainImage];
     renderImagePreviews();
@@ -292,6 +297,7 @@ productList.addEventListener("click", event => {
         delete overrides[productId];
         saveOverrides(overrides);
         localStorage.setItem(NEW_PRODUCTS_KEY, JSON.stringify(getNewProducts().filter(product => product.id !== productId)));
+        saveProducts();
         adminState.page = 1;
         renderAdminProducts();
         window.showNotification("Đã xóa sản phẩm.");
@@ -398,7 +404,7 @@ document.getElementById("edit-product-form").addEventListener("submit", event =>
     const id = rawId ? Number(rawId) : Math.max(...products.map(product => product.id), 0) + 1;
     let product = products.find(item => item.id === id);
     if (!product && !rawId) {
-        product = { id, code: `DW-${String(id).padStart(3, "0")}`, createdAt: Date.now(), featured: false };
+        product = { id, code: `DW-${String(id).padStart(3, "0")}`, createdAt: Date.now(), featured: false, isNew: true };
         products.push(product);
     }
     if (!product) return;
@@ -414,6 +420,8 @@ document.getElementById("edit-product-form").addEventListener("submit", event =>
         category: document.getElementById("edit-category").value,
         price: parsePriceInput(document.getElementById("edit-price").value),
         discount: hasDiscount ? Number(document.getElementById("edit-discount").value) : 0,
+        isNew: document.getElementById("edit-is-new").checked,
+        featured: document.getElementById("edit-featured").checked,
         image: selectedMainImage || product.image,
         images: selectedGalleryImages.length ? selectedGalleryImages : [selectedMainImage || product.image],
         colors: colors.length ? colors : [{ name: "Đen", value: "#171717" }],
@@ -428,6 +436,7 @@ document.getElementById("edit-product-form").addEventListener("submit", event =>
         newProducts.push(product);
         localStorage.setItem(NEW_PRODUCTS_KEY, JSON.stringify(newProducts));
     }
+    saveProducts();
     editModal.hide();
     renderAdminProducts();
     window.showNotification("Đã lưu thay đổi sản phẩm.");

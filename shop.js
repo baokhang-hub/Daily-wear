@@ -8,6 +8,9 @@ const previousPage = document.getElementById("previous-page");
 const nextPage = document.getElementById("next-page");
 const clearFilters = document.getElementById("clear-filters");
 const CART_KEY = "dailywear_cart";
+window.addEventListener("storage", event => {
+    if (["dailywear_products", "dailywear_deleted_products", "dailywear_new_products", "dailywear_product_overrides"].includes(event.key)) window.location.reload();
+});
 
 const cartNumber = document.getElementById("cart-count");
 const cartItems = document.getElementById("cart-items");
