@@ -32,7 +32,7 @@
                             <a href="#home" class="nav-link">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#products" class="nav-link">Shop</a>
+                            <a href="shop.html" class="nav-link">Shop</a>
                         </li>
                         <li class="nav-item">
                             <a href="#about" class="nav-link">About</a>
@@ -52,6 +52,8 @@
 
                         <span id="cart-count" class="badge bg-dark">0</span>
                     </a>
+
+                    <div class="account-area" id="account-area"></div>
                 </div>
             </nav>
 
@@ -88,8 +90,8 @@
             <section class="container product-section" id="products">
 
                 <div class="product-heading">
-                    <h2>OUR PRODUCTS</h2>
-                    <p>Discover our latest collection</p>
+                    <h2>SẢN PHẨM NỔI BẬT</h2>
+                    <p>8 sản phẩm được yêu thích nhất tại DailyWear</p>
                 </div>
 
                 <div class="row g-4">
@@ -97,13 +99,14 @@
                     <!-- Product 1 -->
                     <div class="col-6 col-lg-3">
                         <div class="product-card">
+                            <span class="discount-badge">-15%</span>
                             <img src="./hình ảnh/All Clothing.jpg" class="img-fluid" alt="Áo khoác Linen cổ Vest màu kem">
 
                             <div class="product-info">
                                 <h5>Áo khoác Linen cổ Vest - cream</h5>
                                 <p>350.000₫</p>
 
-                                <button class="btn btn-dark w-100 add-to-cart">
+                                <button class="btn btn-dark w-100 add-to-cart" data-product-id="1">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     Thêm vào giỏ
                                 </button>
@@ -114,13 +117,14 @@
                     <!-- Product 2 -->
                     <div class="col-6 col-lg-3">
                         <div class="product-card">
+                            <span class="discount-badge">-10%</span>
                             <img src="./hình ảnh/download.jpg" class="img-fluid" alt="Quần tây nam ống đứng">
 
                             <div class="product-info">
                                 <h5>Quần tây nam ống đứng</h5>
                                 <p>290.000₫</p>
 
-                                <button class="btn btn-dark w-100 add-to-cart">
+                                <button class="btn btn-dark w-100 add-to-cart" data-product-id="2">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     Thêm vào giỏ
                                 </button>
@@ -131,6 +135,7 @@
                     <!-- Product 3 -->
                     <div class="col-6 col-lg-3">
                         <div class="product-card">
+                            <span class="discount-badge">-20%</span>
                             <img src="./hình ảnh/Weekday │ Women's & Men's Clothing & Denim.jpg" class="img-fluid"
                                 alt="Áo thun cơ bản">
 
@@ -138,7 +143,7 @@
                                 <h5>Basic T-Shirt</h5>
                                 <p>150.000₫</p>
 
-                                <button class="btn btn-dark w-100 add-to-cart">
+                                <button class="btn btn-dark w-100 add-to-cart" data-product-id="3">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     Thêm vào giỏ
                                 </button>
@@ -149,13 +154,14 @@
                     <!-- Product 4 -->
                     <div class="col-6 col-lg-3">
                         <div class="product-card">
+                            <span class="discount-badge">-15%</span>
                             <img src="./hình ảnh/never been so comfortable.jpg" class="img-fluid" alt="Set áo và quần ống rộng">
 
                             <div class="product-info">
                                 <h5>Set áo và quần ống rộng</h5>
                                 <p>590.000₫</p>
 
-                                <button class="btn btn-dark w-100 add-to-cart">
+                                <button class="btn btn-dark w-100 add-to-cart" data-product-id="4">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     Thêm vào giỏ
                                 </button>
@@ -166,13 +172,14 @@
                     <!-- Product 5 -->
                     <div class="col-6 col-lg-3">
                         <div class="product-card">
+                            <span class="discount-badge">-25%</span>
                             <img src="./hình ảnh/download (1).jpg" class="img-fluid" alt="Áo khoác cổ cao">
 
                             <div class="product-info">
                                 <h5>Áo khoác cổ cao</h5>
                                 <p>490.000₫</p>
 
-                                <button class="btn btn-dark w-100 add-to-cart">
+                                <button class="btn btn-dark w-100 add-to-cart" data-product-id="5">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     Thêm vào giỏ
                                 </button>
@@ -183,6 +190,7 @@
                     <!-- Product 6 -->
                     <div class="col-6 col-lg-3">
                         <div class="product-card">
+                            <span class="discount-badge">-10%</span>
                             <img src="./hình ảnh/Jackets & Coats - Men - JACQUEMUS _ Official website.jpg"
                                 class="img-fluid" alt="Áo khoác sơ mi cổ lệch kẻ sọc">
 
@@ -190,7 +198,7 @@
                                 <h5>Áo khoác sơ mi cổ lệch kẻ sọc</h5>
                                 <p>499.000₫</p>
 
-                                <button class="btn btn-dark w-100 add-to-cart">
+                                <button class="btn btn-dark w-100 add-to-cart" data-product-id="6">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     Thêm vào giỏ
                                 </button>
@@ -201,13 +209,14 @@
                     <!-- Product 7 -->
                     <div class="col-6 col-lg-3">
                         <div class="product-card">
+                            <span class="discount-badge">-20%</span>
                             <img src="./hình ảnh/Monochrome white (1).jpg" class="img-fluid" alt="Áo thun croton">
 
                             <div class="product-info">
                                 <h5>Áo thun croton</h5>
                                 <p>199.000₫</p>
 
-                                <button class="btn btn-dark w-100 add-to-cart">
+                                <button class="btn btn-dark w-100 add-to-cart" data-product-id="7">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     Thêm vào giỏ
                                 </button>
@@ -218,13 +227,14 @@
                     <!-- Product 8 -->
                     <div class="col-6 col-lg-3">
                         <div class="product-card">
+                            <span class="discount-badge">-15%</span>
                             <img src="./hình ảnh/download (3).jpg" class="img-fluid" alt="Áo sơ mi xanh denim nhạt">
 
                             <div class="product-info">
                         <h5>Áo sơ mi xanh denim nhạt</h5>
                                 <p>299.000₫</p>
 
-                                <button class="btn btn-dark w-100 add-to-cart">
+                                <button class="btn btn-dark w-100 add-to-cart" data-product-id="8">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     Thêm vào giỏ
                                 </button>
@@ -232,6 +242,10 @@
                         </div>
                     </div>
 
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="shop.html" class="btn btn-outline-dark">Xem tất cả sản phẩm <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </section>
 
@@ -331,6 +345,10 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Đóng thông báo"></button>
                 </div>
 
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
                 <div class="toast-body">
                     Thêm vào giỏ hàng thành công!
                 </div>
@@ -343,7 +361,7 @@
 
         <!-- CART MODAL -->
         <div class="modal fade" id="cartModal" tabindex="-1">
-            <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
 
                 <div class="modal-content cart-modal">
 
@@ -445,6 +463,10 @@
                 </div>
             </div>
         </div>
+        <script src="products.js"></script>
+        <script src="account.js"></script>
+    <script src="back-to-top.js"></script>
+    <script src="notification.js"></script>
         <script src="index.js"></script>
 </body>
 

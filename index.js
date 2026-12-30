@@ -3,7 +3,15 @@
 // 1. KHAI BÁO
 // ===============================
 
-let cart = [];
+const CART_KEY = "dailywear_cart";
+let cart = (() => {
+    try {
+        const savedCart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(savedCart) ? savedCart : [];
+    } catch {
+        return [];
+    }
+})();
 
 const cartNumber = document.getElementById("cart-count");
 const cartItems = document.getElementById("cart-items");
@@ -13,14 +21,6 @@ const cartEmpty = document.getElementById("cart-empty");
 const cartModal = document.getElementById("cartModal");
 
 const modalInstance = bootstrap.Modal.getOrCreateInstance(cartModal);
-
-const toastElement = document.getElementById("cart-toast");
-
-const cartToast = bootstrap.Toast.getOrCreateInstance(toastElement, {
-    autohide: true,
-    delay: 3000
-});
-
 
 // ===============================
 // 2. ĐỊNH DẠNG TIỀN VNĐ
@@ -35,23 +35,6 @@ function formatPrice(price) {
 // 3. THÔNG BÁO
 // ===============================
 
-function showNotification(message) {
-
-    const toastMessage = toastElement.querySelector(".toast-body");
-    const progress = toastElement.querySelector(".toast-progress");
-
-    toastMessage.textContent = message;
-
-    progress.classList.remove("progress-running");
-
-    void progress.offsetWidth;
-
-    progress.classList.add("progress-running");
-
-    cartToast.show();
-}
-
-
 // ===============================
 // 4. CẬP NHẬT SỐ LƯỢNG
 // ===============================
@@ -65,6 +48,10 @@ function updateCartCount() {
     cartNumber.textContent = totalQuantity;
 }
 
+function saveSharedCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
 
 // ===============================
 // 5. THÊM SẢN PHẨM
@@ -73,6 +60,11 @@ function updateCartCount() {
 document.querySelectorAll(".add-to-cart").forEach(button => {
 
     button.addEventListener("click", () => {
+
+        if (typeof isUserLoggedIn === "function" && !isUserLoggedIn()) {
+            openAuth("login", "Bạn cần đăng nhập trước khi thêm sản phẩm vào giỏ hàng.");
+            return;
+        }
 
         const productCard = button.closest(".product-card");
 
@@ -83,8 +75,12 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
         );
 
         const image = productCard.querySelector("img").getAttribute("src");
+        const productId = Number(button.dataset.productId);
+        const product = typeof products !== "undefined" ? products.find(item => item.id === productId) : null;
+        const color = product?.colors?.[0]?.name || "Đen";
+        const size = product?.sizes?.[0] || "S";
 
-        const existingProduct = cart.find(item => item.name === name);
+        const existingProduct = cart.find(item => item.name === name && item.color === color && item.size === size);
 
         if (existingProduct) {
 
@@ -96,6 +92,8 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
                 name: name,
                 price: price,
                 image: image,
+                color: color,
+                size: size,
                 quantity: 1
             });
 
@@ -104,10 +102,18 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
         updateCartCount();
         renderCart();
 
-        showNotification("Thêm vào giỏ hàng thành công!");
+        window.showNotification("Thêm vào giỏ hàng thành công!");
 
     });
 
+});
+
+document.getElementById("products")?.addEventListener("click", event => {
+    const card = event.target.closest(".product-card");
+    if (!card || event.target.closest("button")) return;
+
+    const productId = card.querySelector(".add-to-cart")?.dataset.productId;
+    if (productId) window.location.href = `product-detail.html?id=${productId}`;
 });
 
 
@@ -116,6 +122,8 @@ document.querySelectorAll(".add-to-cart").forEach(button => {
 // ===============================
 
 function renderCart() {
+
+    saveSharedCart();
 
     cartItems.innerHTML = "";
 
@@ -137,6 +145,7 @@ function renderCart() {
             <div class="cart-item-info">
                 <h6>${item.name}</h6>
                 <p>${formatPrice(item.price)}</p>
+                <small class="cart-item-variant">${item.color} · Size ${item.size}</small>
             </div>
 
             <div class="quantity-control">
@@ -249,7 +258,7 @@ checkoutForm.addEventListener("submit", event => {
     event.preventDefault();
 
     if (cart.length === 0) {
-        showNotification("Giỏ hàng đang trống!");
+        window.showNotification("Giỏ hàng đang trống!");
         return;
     }
 
@@ -269,11 +278,14 @@ checkoutForm.addEventListener("submit", event => {
         return sum + item.price * item.quantity;
     }, 0);
 
-    console.log("Thông tin đơn hàng:", {
+    const order = {
         customer,
         products: cart,
         total: orderTotal
-    });
+    };
+
+    console.log("Thông tin đơn hàng:", order);
+    if (typeof saveCurrentOrder === "function") saveCurrentOrder(order);
 
     // Xóa giỏ hàng
     cart = [];
@@ -287,6 +299,6 @@ checkoutForm.addEventListener("submit", event => {
     modalInstance.hide();
 
     // Thông báo
-    showNotification("Đặt hàng thành công! Cảm ơn bạn đã mua hàng.");
+    window.showNotification("Đặt hàng thành công! Cảm ơn bạn đã mua hàng.");
 
 });
