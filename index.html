@@ -13,6 +13,7 @@
     <link rel="icon" type="image/png" href="./logo/Elegant DW Monogram with Orbital Swoosh.png">
     <link rel="stylesheet" href="index.css">
     <title>Daily Wear</title>
+    <link rel="stylesheet" href="hoa-mai.css">
 </head>
 
 <body>
@@ -58,31 +59,40 @@
             </nav>
 
             <!-- Brand Banner -->
-            <section class="container advertisement">
-                <div class="row align-items-center">
-
-                    <div class="col-12 col-lg-6 advertisement-logo">
-                        <img src="./logo/logo4.webp" alt="DailyWear Logo">
-                    </div>
-
-                    <div class="col-12 col-lg-6 advertisement-content">
-                        <span class="banner-label">THE EVERYDAY EDIT · 2026</span>
-
-                        <h1>
-                            Simple pieces.<br>
-                            Endless style.
-                        </h1>
-
-                        <p>
-                            Những thiết kế tối giản, dễ mặc và vượt thời gian — dành cho nhịp sống mỗi ngày.
-                        </p>
-
-                        <a href="#products" class="btn btn-dark">
-                            Khám phá Bộ sưu tập
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-
+            <section class="container advertisement home-banner" aria-label="Banner DailyWear">
+                <div class="banner-slides">
+                    <article class="banner-slide active">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-lg-6 advertisement-logo">
+                                <img src="./logo/logo4.webp" alt="DailyWear Logo">
+                            </div>
+                            <div class="col-12 col-lg-6 advertisement-content">
+                                <span class="banner-label">THE EVERYDAY EDIT · 2026</span>
+                                <h1>Simple pieces.<br>Endless style.</h1>
+                                <p>Những thiết kế tối giản, dễ mặc và vượt thời gian — dành cho nhịp sống mỗi ngày.</p>
+                                <a href="shop.html" class="btn btn-dark">Khám phá Bộ sưu tập <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="banner-slide">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-lg-6 advertisement-logo">
+                                <img src="./logo/1798690054308_2840705090042136464_2840705090042136464_c1237ab3f21c389701a88b652ac1cdf5.jpg" alt="Bộ sưu tập áo dài mới">
+                            </div>
+                            <div class="col-12 col-lg-6 advertisement-content">
+                                <span class="banner-label">NEW COLLECTION · 2026</span>
+                                <h1>Áo dài mới.<br>Nét đẹp dịu dàng.</h1>
+                                <p>Khám phá những thiết kế áo dài thanh lịch, nhẹ nhàng và đậm nét truyền thống.</p>
+                                <a href="shop.html?category=áo%20dài" class="btn btn-dark">Khám phá Áo dài <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <button type="button" class="banner-arrow banner-arrow-prev" aria-label="Banner trước"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="banner-arrow banner-arrow-next" aria-label="Banner tiếp theo"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="banner-dots" aria-label="Chuyển banner">
+                    <button type="button" class="banner-dot active" data-banner-index="0" aria-label="Banner 1"></button>
+                    <button type="button" class="banner-dot" data-banner-index="1" aria-label="Banner 2"></button>
                 </div>
             </section>
 
@@ -469,6 +479,7 @@
     <script src="back-to-top.js"></script>
     <script src="notification.js"></script>
         <script src="index.js"></script>
+    <script src="hoa-mai.js"></script>
 </body>
 
 </html>

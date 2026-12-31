@@ -22,7 +22,7 @@ function detailPrice(price) {
 }
 
 function categoryName(category) {
-    return { áo: "Áo", quần: "Quần", set: "Set" }[category] || "Sản phẩm";
+    return { áo: "Áo", quần: "Quần", "áo dài": "Áo dài", set: "Set" }[category] || "Sản phẩm";
 }
 
 function readDetailCart() {
@@ -48,6 +48,7 @@ function productConfig(item) {
         colors: item.colors?.length ? item.colors : defaultColors,
         sizes: item.sizes?.length ? item.sizes : defaultSizes,
         images: item.images?.length ? item.images : [item.image, item.image, item.image],
+        colorImages: item.colorImages?.length ? item.colorImages : [],
         sizeChart: item.sizeChart?.length ? item.sizeChart : defaultSizeChart
     };
 }
@@ -112,11 +113,14 @@ function renderProduct() {
     detailRoot.querySelector(".gallery-prev").addEventListener("click", () => showImage(currentImage - 1));
     detailRoot.querySelector(".gallery-next").addEventListener("click", () => showImage(currentImage + 1));
     thumbnails.forEach(thumb => thumb.addEventListener("click", () => showImage(Number(thumb.dataset.imageIndex))));
-    detailRoot.querySelectorAll(".color-option").forEach(button => button.addEventListener("click", () => {
+    detailRoot.querySelectorAll(".color-option").forEach((button, colorIndex) => button.addEventListener("click", () => {
         selectedColor = button.dataset.colorName;
         detailRoot.querySelectorAll(".color-option").forEach(item => item.classList.remove("active"));
         button.classList.add("active");
         detailRoot.querySelector(".selected-color").textContent = selectedColor;
+        const colorImage = config.colorImages[colorIndex];
+        const imageIndex = colorImage ? config.images.indexOf(colorImage) : -1;
+        if (imageIndex >= 0) showImage(imageIndex);
     }));
     detailRoot.querySelectorAll(".size-option").forEach(button => button.addEventListener("click", () => {
         selectedSize = button.dataset.size;

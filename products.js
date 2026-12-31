@@ -1,4 +1,6 @@
 const PRODUCTS_STORAGE_KEY = "dailywear_products";
+const PRODUCTS_DATA_VERSION_KEY = "dailywear_products_data_version";
+const PRODUCTS_DATA_VERSION = "ten-base-products-v9";
 
 function readProductStorage() {
     try {
@@ -9,8 +11,31 @@ function readProductStorage() {
     }
 }
 
-const storedProducts = readProductStorage();
-const products = storedProducts || (typeof initialProducts !== "undefined" ? initialProducts.map(product => ({ ...product })) : []);
+function normalizeProduct(product) {
+    product.code = product.code || `DW-${String(product.id).padStart(3, "0")}`;
+    product.discount = Number(product.discount || 0);
+    product.createdAt = product.createdAt || Date.now();
+    return product;
+}
+
+let storedProducts = readProductStorage();
+const storedVersion = localStorage.getItem(PRODUCTS_DATA_VERSION_KEY);
+
+// Khi chuyển sang catalog sản phẩm nền mới, giữ lại các sản phẩm Admin đã thêm
+// (ID lớn hơn 16), còn catalog cũ sẽ được thay bằng catalog sản phẩm nền mới.
+if (typeof initialProducts !== "undefined" && storedVersion !== PRODUCTS_DATA_VERSION) {
+    const customProducts = Array.isArray(storedProducts)
+        ? storedProducts.filter(product => Number(product.id) > 16)
+        : [];
+    storedProducts = initialProducts.map(product => ({ ...product }));
+    storedProducts.push(...customProducts);
+    localStorage.setItem(PRODUCTS_DATA_VERSION_KEY, PRODUCTS_DATA_VERSION);
+    localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(storedProducts));
+}
+
+const products = storedProducts || (typeof initialProducts !== "undefined"
+    ? initialProducts.map(product => ({ ...product }))
+    : []);
 
 if (!storedProducts) {
     try {
@@ -25,19 +50,15 @@ if (!storedProducts) {
             if (legacyOverrides[product.id]) Object.assign(product, legacyOverrides[product.id]);
         });
     } catch {
-        // Use the initial product catalog when legacy data is invalid.
+        // Dùng catalog nền nếu dữ liệu cũ không hợp lệ.
     }
 }
 
-products.forEach(product => {
-    product.code = product.code || `DW-${String(product.id).padStart(3, "0")}`;
-    product.discount = Number(product.discount || 0);
-    product.isNew = Boolean(product.isNew);
-    product.featured = Boolean(product.featured);
-});
+products.forEach(normalizeProduct);
 
 function saveProducts() {
     localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
+    localStorage.setItem(PRODUCTS_DATA_VERSION_KEY, PRODUCTS_DATA_VERSION);
 }
 
-if (!storedProducts) saveProducts();
+saveProducts();

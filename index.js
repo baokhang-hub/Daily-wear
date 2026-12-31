@@ -63,11 +63,59 @@ function saveSharedCart() {
 function syncFeaturedProducts() {
     const productList = document.getElementById("home-product-list");
     if (!productList) return;
-    const newProducts = products.filter(product => product.isNew).sort((first, second) => Number(second.createdAt || 0) - Number(first.createdAt || 0)).slice(0, 8);
+    const newProducts = [...products]
+        .sort((first, second) => Number(second.createdAt || 0) - Number(first.createdAt || 0))
+        .slice(0, 8);
     productList.innerHTML = newProducts.map(product => `<div class="col-6 col-lg-3"><div class="product-card" data-product-id="${product.id}">${product.discount > 0 ? `<span class="discount-badge">-${product.discount}%</span>` : ""}<img src="${product.image}" class="img-fluid" alt="${product.name}"><div class="product-info"><h5>${product.name}</h5><p>${formatPrice(product.price)}</p><button class="btn btn-dark w-100 add-to-cart" data-product-id="${product.id}"><i class="fa-solid fa-cart-shopping"></i> Thêm vào giỏ</button></div></div></div>`).join("");
 }
 
 syncFeaturedProducts();
+
+function initHomeBanner() {
+    const slides = [...document.querySelectorAll(".banner-slide")];
+    const dots = [...document.querySelectorAll(".banner-dot")];
+    const previousButton = document.querySelector(".banner-arrow-prev");
+    const nextButton = document.querySelector(".banner-arrow-next");
+    if (slides.length < 2) return;
+
+    let currentIndex = 0;
+    let timer;
+
+    function showBanner(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === currentIndex));
+        dots.forEach((dot, dotIndex) => {
+            const isActive = dotIndex === currentIndex;
+            dot.classList.toggle("active", isActive);
+            dot.setAttribute("aria-current", isActive ? "true" : "false");
+        });
+    }
+
+    function startAutoPlay() {
+        clearTimeout(timer);
+        timer = setTimeout(function advanceBanner() {
+            showBanner(currentIndex + 1);
+            timer = setTimeout(advanceBanner, 6000);
+        }, 6000);
+    }
+
+    dots.forEach(dot => dot.addEventListener("click", () => {
+        showBanner(Number(dot.dataset.bannerIndex));
+        startAutoPlay();
+    }));
+    previousButton?.addEventListener("click", () => {
+        showBanner(currentIndex - 1);
+        startAutoPlay();
+    });
+    nextButton?.addEventListener("click", () => {
+        showBanner(currentIndex + 1);
+        startAutoPlay();
+    });
+
+    startAutoPlay();
+}
+
+initHomeBanner();
 
 document.querySelectorAll(".add-to-cart").forEach(button => {
 

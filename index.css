@@ -128,6 +128,160 @@ body {
     margin-top: 20px;
 }
 
+.home-banner {
+    position: relative;
+    overflow: hidden;
+    height: clamp(430px, 52vw, 610px);
+    min-height: 430px;
+    padding: 0;
+    background: #e8dccb;
+}
+
+.banner-slides {
+    position: relative;
+    height: 100%;
+}
+
+.banner-slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    height: 100%;
+    animation: banner-fade .55s ease;
+}
+
+.banner-slide.active {
+    display: block;
+}
+
+.banner-slide .row {
+    position: relative;
+    height: 100%;
+    margin: 0;
+}
+
+.banner-slide .advertisement-logo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: #e8dccb;
+}
+
+.banner-slide .advertisement-logo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20, 15, 11, .68) 0%, rgba(20, 15, 11, .25) 45%, rgba(20, 15, 11, .05) 100%);
+    content: "";
+}
+
+.banner-slide .advertisement-logo img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+.banner-slide .advertisement-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: 100%;
+    padding: 4rem 8% 5.5rem;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+}
+
+.banner-slide .advertisement-content h1,
+.banner-slide .advertisement-content p,
+.banner-slide .advertisement-content .banner-label {
+    color: #fff;
+}
+
+.banner-slide .advertisement-content .btn {
+    border: 0;
+    background: #fff;
+    color: #38291d;
+    text-shadow: none;
+    transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+
+.banner-slide .advertisement-content .btn:hover {
+    background: #38291d;
+    color: #fff;
+    box-shadow: 0 .65rem 1.5rem rgba(30, 24, 20, .35);
+    transform: translateY(-3px);
+}
+
+.banner-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 4;
+    display: flex;
+    gap: .45rem;
+    transform: translateX(-50%);
+}
+
+.banner-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    background: rgba(30, 24, 20, .35);
+    color: #fff;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+
+.banner-arrow:hover {
+    border-color: #fff;
+    background: rgba(30, 24, 20, .72);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.banner-arrow-prev { left: 1.25rem; }
+.banner-arrow-next { right: 1.25rem; }
+
+.banner-dot {
+    display: block;
+    width: .55rem;
+    height: .55rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(56, 41, 29, .3);
+    cursor: pointer;
+}
+
+.banner-dot.active {
+    width: 1.4rem;
+    border-radius: 999px;
+    background: #38291d;
+}
+
+@keyframes banner-fade {
+    from { opacity: 0; transform: translateX(1rem); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
 .advertisement-logo {
     text-align: center;
 }
@@ -1166,6 +1320,35 @@ body {
 .back-to-top { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 1050; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: #38291D; color: #fff; box-shadow: 0 8px 22px rgba(33, 26, 21, .22); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(1rem); transition: opacity .2s ease, visibility .2s ease, transform .2s ease, background .2s ease; }
 .back-to-top.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
 .back-to-top:hover { background: #211a15; }
+
+@media (max-width: 576px) {
+    .home-banner {
+        height: 520px;
+        min-height: 520px;
+        padding: 0;
+    }
+
+    .banner-slide .advertisement-content {
+        padding: 2rem 1.5rem 4.5rem;
+    }
+
+    .banner-slide .advertisement-content h1 {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .banner-slide .advertisement-content p {
+        max-width: 25rem;
+        font-size: .95rem;
+    }
+
+    .banner-arrow {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .banner-arrow-prev { left: .75rem; }
+    .banner-arrow-next { right: .75rem; }
+}
 .size-chart-section { margin-top: 4rem; }
 .size-chart-section h2 { font-family: 'Bodoni Moda', serif; color: #211a15; }
 .size-chart-section > p { color: #777; }
