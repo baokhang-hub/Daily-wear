@@ -70,21 +70,21 @@ const initialProducts = [
     {
         id: 6,
         code: "DW-006",
-        name: "Quần short kaki basic",
+        name: "Quần suông ống rộng basic",
         category: "quần",
         price: 399000,
         discount: 0,
-        image: "./hình ảnh/quan-sooc-lung-cap-cao__16__29e6d297d3bc452ea649f2e35adbf4e8_master.webp",
+        image: "./Other/(8).jpg",
         images: [
-            "./hình ảnh/quan-sooc-lung-cap-cao__16__29e6d297d3bc452ea649f2e35adbf4e8_master.webp",
-            "./hình ảnh/quan-sooc-lung-cap-cao__5__2ef4deab82f1451ca8d16246e0dbcfe5_master.webp",
-            "./hình ảnh/quan-sooc-lung-cap-cao__8__7b1ab74f62294b7daaf396bd650cc55f_master.webp"
+            "./Other/(8).jpg",
+            "./Other/(10).jpg",
+            "./Other/(11).jpg"
         ],
-        colors: [{ name: "Đen", value: "#171717" }, { name: "Nâu", value: "#795548" }, { name: "Trắng", value: "#ffffff" }],
+        colors: [{ name: "Trắng", value: "#ffffff" }, { name: "Đen", value: "#171717" }, { name: "Xám", value: "#555861" }],
         colorImages: [
-            "./hình ảnh/quan-sooc-lung-cap-cao__16__29e6d297d3bc452ea649f2e35adbf4e8_master.webp",
-            "./hình ảnh/quan-sooc-lung-cap-cao__5__2ef4deab82f1451ca8d16246e0dbcfe5_master.webp",
-            "./hình ảnh/quan-sooc-lung-cap-cao__8__7b1ab74f62294b7daaf396bd650cc55f_master.webp"
+            "./Other/(8).jpg",
+            "./Other/(10).jpg",
+            "./Other/(11).jpg"
         ],
         sizes: ["S", "M", "L"],
         createdAt: 3
@@ -92,21 +92,21 @@ const initialProducts = [
     {
         id: 7,
         code: "DW-007",
-        name: "Áo cardigan cổ sen dịu dàng",
+        name: "Áo cardigan len cổ tròn basic",
         category: "áo",
         price: 329000,
         discount: 15,
-        image: "./hình ảnh/wtsa040s6-1-b001__4__08a3f8aaf1d14608ada276f61f22f25c.webp",
+        image: "./Other/(2).jpg",
         images: [
-            "./hình ảnh/wtsa040s6-1-b001__4__08a3f8aaf1d14608ada276f61f22f25c.webp",
-            "./hình ảnh/wtsa040s6-1-k001__3__5f6cbe71e2c44affa5c164f102ec3aa1.webp",
-            "./hình ảnh/wtsa040s6-1-p004_4a8230878d0748f8a02d10e4f37080c8.webp"
+            "./Other/(2).jpg",
+            "./Other/(3).jpg",
+            "./Other/(4).jpg"
         ],
-        colors: [{ name: "Xanh nhạt", value: "#dbeaf7" }, { name: "Đen", value: "#171717" }, { name: "Hồng", value: "#efc5d2" }],
+        colors: [{ name: "Đỏ", value: "#d71936" }, { name: "Xanh dương", value: "#1f4db8" }, { name: "Vàng kem", value: "#f2d99a" }],
         colorImages: [
-            "./hình ảnh/wtsa040s6-1-b001__4__08a3f8aaf1d14608ada276f61f22f25c.webp",
-            "./hình ảnh/wtsa040s6-1-k001__3__5f6cbe71e2c44affa5c164f102ec3aa1.webp",
-            "./hình ảnh/wtsa040s6-1-p004_4a8230878d0748f8a02d10e4f37080c8.webp"
+            "./Other/(2).jpg",
+            "./Other/(3).jpg",
+            "./Other/(4).jpg"
         ],
         sizes: ["S", "M", "L"],
         createdAt: 2
@@ -136,37 +136,63 @@ const initialProducts = [
     {
         id: 9,
         code: "DW-009",
-        name: "Set áo sơ mi và quần trắng",
+        name: "Bộ bà ba lụa hồng thanh lịch",
         category: "set",
         price: 459000,
         discount: 10,
-        image: "./hình ảnh/O1CN016SxrBJ1GCtci236Fv_!!2417950587-0-cib.jpg_960x960q90.jpg",
+        image: "./Bà ba/1798602777955_4697015217383572929_g6691371321467267890_996dfaf3827d13f6b88facc7f82dd37f.jpg",
         images: [
-            "./hình ảnh/O1CN016SxrBJ1GCtci236Fv_!!2417950587-0-cib.jpg_960x960q90.jpg",
-            "./hình ảnh/O1CN01XKRkjG1GCtch6NZSG_!!2417950587-0-cib.jpg_960x960q90.jpg"
+            "./Bà ba/1798602777955_4697015217383572929_g6691371321467267890_996dfaf3827d13f6b88facc7f82dd37f.jpg",
+            "./Bà ba/1798602777931_4697015217383572929_g6691371321467267890_025a8a8bd3cce0537eb13f394ba98a5c.jpg"
         ],
-        colors: [{ name: "Trắng", value: "#ffffff" }, { name: "Xanh nhạt", value: "#b8cddd" }],
-        colorImages: [
-            "./hình ảnh/O1CN016SxrBJ1GCtci236Fv_!!2417950587-0-cib.jpg_960x960q90.jpg",
-            "./hình ảnh/O1CN01XKRkjG1GCtch6NZSG_!!2417950587-0-cib.jpg_960x960q90.jpg"
-        ],
+        colors: [{ name: "Hồng phấn", value: "#e8b6b0" }],
+        colorImages: ["./Bà ba/1798602777955_4697015217383572929_g6691371321467267890_996dfaf3827d13f6b88facc7f82dd37f.jpg"],
         sizes: ["S", "M", "L"],
         createdAt: 9
     },
     {
         id: 10,
         code: "DW-010",
-        name: "Set áo đen và chân váy trắng",
+        name: "Bộ bà ba lụa trắng truyền thống",
         category: "set",
         price: 529000,
         discount: 15,
-        image: "./hình ảnh/o1cn013gcerk28vcsswh9kv1611117.webp",
+        image: "./Bà ba/IMG_4064.JPG",
         images: [
-            "./hình ảnh/o1cn013gcerk28vcsswh9kv1611117.webp",
-            "./hình ảnh/o1cn01cikn6328vcp2oqdj61611117.webp"
+            "./Bà ba/IMG_4064.JPG",
+            "./Bà ba/IMG_4065.JPG"
         ],
-        colors: [{ name: "Đen", value: "#171717" }, { name: "Trắng", value: "#ffffff" }],
+        colors: [{ name: "Trắng kem", value: "#f5eee3" }],
+        colorImages: ["./Bà ba/IMG_4064.JPG"],
         sizes: ["S", "M", "L"],
         createdAt: 10
+    },
+    {
+        id: 11,
+        code: "DW-011",
+        name: "Váy mini thắt đai thanh lịch",
+        category: "váy",
+        price: 429000,
+        discount: 0,
+        image: "./Other/(15).jpg",
+        images: ["./Other/(15).jpg", "./Other/(16).jpg", "./Other/(17).jpg"],
+        colors: [{ name: "Vàng kem", value: "#f4e8b8" }, { name: "Nâu", value: "#4b2d20" }, { name: "Nâu camel", value: "#9a6038" }],
+        colorImages: ["./Other/(15).jpg", "./Other/(16).jpg", "./Other/(17).jpg"],
+        sizes: ["S", "M", "L"],
+        createdAt: 11
+    },
+    {
+        id: 12,
+        code: "DW-012",
+        name: "Váy satin cổ yếm quyến rũ",
+        category: "váy",
+        price: 459000,
+        discount: 0,
+        image: "./Other/(18).jpg",
+        images: ["./Other/(18).jpg", "./Other/(19).jpg", "./Other/(20).jpg"],
+        colors: [{ name: "Đen", value: "#171717" }, { name: "Đỏ", value: "#d71936" }, { name: "Trắng", value: "#ffffff" }],
+        colorImages: ["./Other/(18).jpg", "./Other/(19).jpg", "./Other/(20).jpg"],
+        sizes: ["S", "M", "L"],
+        createdAt: 12
     }
 ];

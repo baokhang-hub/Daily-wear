@@ -1,6 +1,6 @@
 const PRODUCTS_STORAGE_KEY = "dailywear_products";
 const PRODUCTS_DATA_VERSION_KEY = "dailywear_products_data_version";
-const PRODUCTS_DATA_VERSION = "ten-base-products-v9";
+const PRODUCTS_DATA_VERSION = "ten-base-products-v15";
 
 function readProductStorage() {
     try {
@@ -14,6 +14,7 @@ function readProductStorage() {
 function normalizeProduct(product) {
     product.code = product.code || `DW-${String(product.id).padStart(3, "0")}`;
     product.discount = Number(product.discount || 0);
+    product.quantity = Number.isFinite(Number(product.quantity)) ? Math.max(0, Number(product.quantity)) : 10;
     product.createdAt = product.createdAt || Date.now();
     return product;
 }
@@ -22,10 +23,10 @@ let storedProducts = readProductStorage();
 const storedVersion = localStorage.getItem(PRODUCTS_DATA_VERSION_KEY);
 
 // Khi chuyển sang catalog sản phẩm nền mới, giữ lại các sản phẩm Admin đã thêm
-// (ID lớn hơn 16), còn catalog cũ sẽ được thay bằng catalog sản phẩm nền mới.
+// (ID lớn hơn 12), còn catalog cũ sẽ được thay bằng catalog sản phẩm nền mới.
 if (typeof initialProducts !== "undefined" && storedVersion !== PRODUCTS_DATA_VERSION) {
     const customProducts = Array.isArray(storedProducts)
-        ? storedProducts.filter(product => Number(product.id) > 16)
+        ? storedProducts.filter(product => Number(product.id) > 12)
         : [];
     storedProducts = initialProducts.map(product => ({ ...product }));
     storedProducts.push(...customProducts);

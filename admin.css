@@ -118,6 +118,7 @@
 .admin-notice { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid #ead9ac; background: #fff9e8; color: #806b57; }
 .admin-pagination { display: flex; justify-content: center; align-items: center; gap: .45rem; margin-top: 1.5rem; }
 .admin-pagination > button, .admin-page-button { min-width: 2.15rem; height: 2.15rem; border: 1px solid #d8c8b5; border-radius: 6px; background: #fffdf9; color: #38291d; }
+.admin-pagination > div { display: flex; gap: .45rem; }
 .admin-pagination > button:disabled { opacity: .4; cursor: not-allowed; }
 .admin-page-button.active { border-color: #38291d; background: #38291d; color: #fffdf9; }
 .admin-edit-modal .modal-body { max-height: calc(100vh - 190px); overflow-y: auto; }

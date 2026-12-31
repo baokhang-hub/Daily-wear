@@ -151,7 +151,7 @@ function parsePriceInput(value) {
 }
 
 function categoryLabel(category) {
-    return { áo: "Áo", quần: "Quần", "áo dài": "Áo dài", set: "Set" }[category] || category;
+    return { áo: "Áo", quần: "Quần", "áo dài": "Áo dài", set: "Set", váy: "Váy" }[category] || category;
 }
 
 function saveOverrides(overrides) {
@@ -195,7 +195,7 @@ function renderAdminProducts() {
     productList.innerHTML = visibleProducts.map(product => `
         <article class="admin-product-row">
             <img src="${product.image}" alt="${product.name}">
-            <div class="admin-product-row-info"><strong>${product.name}</strong><span>${product.code} · ${categoryLabel(product.category)} · ${formatAdminPrice(product.price)} · ${product.discount > 0 ? `-${product.discount}%` : "Không giảm giá"}</span></div>
+            <div class="admin-product-row-info"><strong>${product.name}</strong><span>${product.code} · ${categoryLabel(product.category)} · ${formatAdminPrice(product.price)} · Tồn kho: ${product.quantity ?? 0} · ${product.discount > 0 ? `-${product.discount}%` : "Không giảm giá"}</span></div>
             <div class="admin-product-actions"><button type="button" class="btn btn-outline-dark admin-edit-button" data-product-id="${product.id}"><i class="fa-solid fa-pen"></i> Sửa</button><button type="button" class="btn btn-outline-danger admin-delete-button" data-product-id="${product.id}"><i class="fa-solid fa-trash"></i> Xóa</button></div>
         </article>
     `).join("") || `<div class="admin-empty">Không tìm thấy sản phẩm.</div>`;
@@ -293,6 +293,7 @@ function openEditProduct(productId) {
     document.getElementById("edit-name").value = product.name;
     document.getElementById("edit-category").value = product.category;
     document.getElementById("edit-price").value = formatPriceInput(product.price);
+    document.getElementById("edit-quantity").value = Number(product.quantity ?? 10);
     document.getElementById("edit-discount").value = product.discount || 0;
     document.getElementById("edit-has-discount").checked = product.discount > 0;
     document.getElementById("edit-discount").disabled = product.discount <= 0;
@@ -311,6 +312,7 @@ function openNewProduct() {
     document.getElementById("edit-name").value = "";
     document.getElementById("edit-category").value = "áo";
     document.getElementById("edit-price").value = formatPriceInput(0);
+    document.getElementById("edit-quantity").value = 10;
     document.getElementById("edit-has-discount").checked = false;
     document.getElementById("edit-discount").value = 0;
     document.getElementById("edit-discount").disabled = true;
@@ -484,6 +486,7 @@ document.getElementById("edit-product-form").addEventListener("submit", event =>
         name: document.getElementById("edit-name").value.trim(),
         category: document.getElementById("edit-category").value,
         price: parsePriceInput(document.getElementById("edit-price").value),
+        quantity: Math.max(0, Number(document.getElementById("edit-quantity").value) || 0),
         discount: hasDiscount ? Number(document.getElementById("edit-discount").value) : 0,
         image: selectedMainImage || product.image,
         images: selectedGalleryImages.length ? selectedGalleryImages : [selectedMainImage || product.image],

@@ -22,7 +22,7 @@ function detailPrice(price) {
 }
 
 function categoryName(category) {
-    return { áo: "Áo", quần: "Quần", "áo dài": "Áo dài", set: "Set" }[category] || "Sản phẩm";
+    return { áo: "Áo", quần: "Quần", "áo dài": "Áo dài", set: "Set", váy: "Váy" }[category] || "Sản phẩm";
 }
 
 function readDetailCart() {
@@ -80,6 +80,7 @@ function renderProduct() {
                 <h1>${product.name}</h1>
                 <div class="detail-rating"><span class="stars">★★★★★</span><span>4.8 · 6 đánh giá</span></div>
                 <div class="detail-price"><strong>${detailPrice(product.price)}</strong>${product.discount > 0 ? `<del>${detailPrice(originalPrice)}</del>` : ""}</div>
+                <p class="detail-stock">Còn lại: ${Number(product.quantity ?? 0)} sản phẩm</p>
                 <p class="detail-intro">Thiết kế dễ mặc, phù hợp cho phong cách hằng ngày và nhiều dịp khác nhau.</p>
                 <div class="variant-group"><strong>Màu sắc</strong><div class="color-options">${config.colors.map((color, index) => `<button type="button" class="color-option ${index === 0 ? "active" : ""}" data-color-name="${color.name}" style="--swatch-color: ${color.value}" aria-label="Màu ${color.name}" title="${color.name}"></button>`).join("")}</div><span class="selected-color">${config.colors[0].name}</span></div>
                 <div class="variant-group"><strong>Kích thước</strong><div class="size-options">${config.sizes.map((size, index) => `<button type="button" class="size-option ${index === 0 ? "active" : ""}" data-size="${size}">${size}</button>`).join("")}</div></div>

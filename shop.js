@@ -30,7 +30,7 @@ const state = {
 };
 
 const requestedCategory = new URLSearchParams(window.location.search).get("category");
-if (["áo", "quần", "áo dài", "set"].includes(requestedCategory)) {
+if (["áo", "quần", "áo dài", "set", "váy"].includes(requestedCategory)) {
     state.category = requestedCategory;
     document.querySelectorAll(".category-button").forEach(button => {
         button.classList.toggle("active", button.dataset.category === state.category);
@@ -78,7 +78,8 @@ function productCard(product) {
         áo: "Áo",
         quần: "Quần",
         set: "Set",
-        "áo dài": "Áo dài"
+        "áo dài": "Áo dài",
+        váy: "Váy"
     }[product.category] || "Sản phẩm";
 
     return `
@@ -113,7 +114,7 @@ function renderProducts() {
         : `<div class="no-results"><i class="fa-solid fa-magnifying-glass"></i><h3>Không tìm thấy sản phẩm</h3><p>Hãy thử từ khóa hoặc bộ lọc khác.</p></div>`;
 
     resultCount.textContent = `${filteredProducts.length} sản phẩm`;
-    const categoryLabels = { áo: "Áo", quần: "Quần", "áo dài": "Áo dài", set: "Set" };
+    const categoryLabels = { áo: "Áo", quần: "Quần", "áo dài": "Áo dài", set: "Set", váy: "Váy" };
     activeFilterLabel.textContent = state.category === "all"
         ? "Tất cả sản phẩm"
         : `Loại: ${categoryLabels[state.category]}`;
