@@ -17,6 +17,8 @@ const orderFilter = document.getElementById("admin-order-filter");
 let selectedMainImage = "";
 let selectedGalleryImages = [];
 const adminState = { page: 1, pageSize: 8, sort: "newest" };
+const MAX_IMAGE_FILE_BYTES = 8 * 1024 * 1024;
+const MAX_PRODUCT_STORAGE_BYTES = 4 * 1024 * 1024;
 
 if (!adminUser || adminUser.role !== "admin") {
     window.location.replace("index.html");
@@ -227,18 +229,60 @@ function renderColorOptions(colors) {
 
 function renderImagePreviews() {
     const mainPreview = document.getElementById("edit-main-preview");
-    mainPreview.innerHTML = selectedMainImage ? `<img src="${selectedMainImage}" alt="Ảnh chính xem trước">` : "";
-    document.getElementById("edit-gallery-preview").innerHTML = selectedGalleryImages.map((image, index) => `
+    mainPreview.innerHTML = selectedMainImage
+        ? `<img src="${selectedMainImage}" alt="Ảnh chính xem trước"><button type="button" data-main-change aria-label="Thay ảnh chính"><i class="fa-solid fa-pen"></i></button>`
+        : `<button type="button" class="admin-main-add" data-main-change aria-label="Thêm ảnh chính"><i class="fa-solid fa-plus"></i></button>`;
+    const galleryPreview = document.getElementById("edit-gallery-preview");
+    galleryPreview.innerHTML = selectedGalleryImages.slice(0, 3).map((image, index) => `
         <div class="admin-gallery-item"><img src="${image}" alt="Ảnh gallery ${index + 1}"><button type="button" data-gallery-index="${index}" aria-label="Xóa ảnh"><i class="fa-solid fa-xmark"></i></button></div>
-    `).join("");
+    `).join("") + (selectedGalleryImages.length < 3 ? `<button type="button" class="admin-gallery-add" data-gallery-add aria-label="Thêm ảnh gallery"><i class="fa-solid fa-plus"></i></button>` : "");
 }
 
-function readImageFile(file) {
-    return new Promise(resolve => {
+function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+        if (file.size > MAX_IMAGE_FILE_BYTES) {
+            reject(new Error("IMAGE_TOO_LARGE"));
+            return;
+        }
+
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("IMAGE_READ_FAILED"));
+        reader.onload = () => {
+            const image = new Image();
+            image.onerror = () => reject(new Error("IMAGE_READ_FAILED"));
+            image.onload = () => {
+                const maxDimension = 1400;
+                const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(image.width * scale));
+                canvas.height = Math.max(1, Math.round(image.height * scale));
+                canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/webp", .78));
+            };
+            image.src = reader.result;
+        };
         reader.readAsDataURL(file);
     });
+}
+
+function notifyImageError(error) {
+    const message = error?.message === "IMAGE_TOO_LARGE"
+        ? "Ảnh quá lớn. Vui lòng chọn ảnh dưới 8 MB."
+        : "Không thể đọc ảnh này. Vui lòng thử ảnh khác.";
+    window.showNotification(message);
+}
+
+function assertProductStorageCapacity(nextProducts) {
+    const size = new Blob([JSON.stringify(nextProducts)]).size;
+    if (size > MAX_PRODUCT_STORAGE_BYTES) throw new Error("PRODUCT_STORAGE_FULL");
+}
+
+function notifyProductSaveError(error) {
+    if (error?.message === "PRODUCT_STORAGE_FULL" || error?.name === "QuotaExceededError") {
+        window.showNotification("Không thể lưu vì dữ liệu ảnh đã quá lớn. Hãy xóa bớt ảnh gallery hoặc chọn ảnh nhẹ hơn.");
+        return;
+    }
+    window.showNotification("Không thể lưu sản phẩm. Vui lòng thử lại.");
 }
 
 function openEditProduct(productId) {
@@ -253,7 +297,7 @@ function openEditProduct(productId) {
     document.getElementById("edit-has-discount").checked = product.discount > 0;
     document.getElementById("edit-discount").disabled = product.discount <= 0;
     selectedMainImage = product.image;
-    selectedGalleryImages = product.images || [product.image, product.image, product.image];
+    selectedGalleryImages = (product.images || [product.image]).slice(0, 3);
     renderImagePreviews();
     renderColorOptions(product.colors || [{ name: "Đen", value: "#171717" }, { name: "Trắng", value: "#ffffff" }, { name: "Be", value: "#c8ad8a" }]);
     document.getElementById("edit-sizes").value = (product.sizes || ["S", "M", "L"]).join(", ");
@@ -357,17 +401,42 @@ document.getElementById("edit-price").addEventListener("input", event => {
 document.getElementById("edit-image-file").addEventListener("change", async event => {
     const [file] = event.target.files;
     if (!file) return;
-    selectedMainImage = await readImageFile(file);
-    renderImagePreviews();
+    try {
+        selectedMainImage = await compressImageFile(file);
+        renderImagePreviews();
+    } catch (error) {
+        event.target.value = "";
+        notifyImageError(error);
+    }
+});
+
+document.getElementById("edit-main-preview").addEventListener("click", () => {
+    document.getElementById("edit-image-file").click();
 });
 
 document.getElementById("edit-gallery-files").addEventListener("change", async event => {
-    if (!event.target.files.length) return;
-    selectedGalleryImages = await Promise.all([...event.target.files].map(readImageFile));
-    renderImagePreviews();
+    const [file] = event.target.files;
+    if (!file) return;
+    if (selectedGalleryImages.length >= 3) {
+        event.target.value = "";
+        window.showNotification("Gallery chỉ được tối đa 3 ảnh.");
+        return;
+    }
+    try {
+        selectedGalleryImages.push(await compressImageFile(file));
+        renderImagePreviews();
+    } catch (error) {
+        notifyImageError(error);
+    } finally {
+        event.target.value = "";
+    }
 });
 
 document.getElementById("edit-gallery-preview").addEventListener("click", event => {
+    if (event.target.closest("[data-gallery-add]")) {
+        document.getElementById("edit-gallery-files").click();
+        return;
+    }
     const button = event.target.closest("[data-gallery-index]");
     if (!button) return;
     selectedGalleryImages.splice(Number(button.dataset.galleryIndex), 1);
@@ -421,16 +490,39 @@ document.getElementById("edit-product-form").addEventListener("submit", event =>
         colors: colors.length ? colors : [{ name: "Đen", value: "#171717" }],
         sizes: document.getElementById("edit-sizes").value.split(",").map(item => item.trim()).filter(Boolean)
     };
-    Object.assign(product, override);
-    const overrides = getOverrides();
-    overrides[id] = override;
-    saveOverrides(overrides);
-    if (!rawId) {
-        const newProducts = getNewProducts();
-        newProducts.push(product);
-        localStorage.setItem(NEW_PRODUCTS_KEY, JSON.stringify(newProducts));
+    try {
+        assertProductStorageCapacity(products.map(item => item.id === id ? { ...item, ...override } : item));
+    } catch (error) {
+        if (!rawId) products.pop();
+        notifyProductSaveError(error);
+        return;
     }
-    saveProducts();
+
+    const productSnapshot = { ...product };
+    const storageKeys = [PRODUCT_OVERRIDES_KEY, NEW_PRODUCTS_KEY, PRODUCTS_STORAGE_KEY, PRODUCTS_DATA_VERSION_KEY];
+    const previousStorage = Object.fromEntries(storageKeys.map(key => [key, localStorage.getItem(key)]));
+
+    try {
+        Object.assign(product, override);
+        const overrides = getOverrides();
+        overrides[id] = override;
+        saveOverrides(overrides);
+        if (!rawId) {
+            const newProducts = getNewProducts();
+            newProducts.push(product);
+            localStorage.setItem(NEW_PRODUCTS_KEY, JSON.stringify(newProducts));
+        }
+        saveProducts();
+    } catch (error) {
+        Object.assign(product, productSnapshot);
+        storageKeys.forEach(key => {
+            if (previousStorage[key] === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, previousStorage[key]);
+        });
+        if (!rawId) products.pop();
+        notifyProductSaveError(error);
+        return;
+    }
     editModal.hide();
     renderAdminProducts();
     window.showNotification("Đã lưu thay đổi sản phẩm.");
